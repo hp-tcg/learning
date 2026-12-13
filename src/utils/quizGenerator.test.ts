@@ -130,6 +130,7 @@ describe('generateQuizQuestions', () => {
       const ids = new Set(q.choices.map((c) => c.id));
       expect(ids.size).toBe(4);
       expect(q.masks).toEqual(['cost', 'ap-dp', 'name', 'text']);
+      expect(q.promptBody).not.toContain('[このカード]');
     }
   });
 
@@ -242,6 +243,7 @@ describe('generateQuizQuestions', () => {
       expect(q.choices).toHaveLength(4);
       expect(q.choices.filter((c) => c.isCorrect)).toHaveLength(1);
       expect(q.masks).toContain('text');
+      expect(q.choices.every((c) => !c.label.includes('[このカード]'))).toBe(true);
     }
   });
 

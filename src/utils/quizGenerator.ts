@@ -194,7 +194,7 @@ function buildEffectToCardQuestion(
     kind: 'effect-to-card',
     inputType: 'choices',
     promptTitle: 'この効果を持つカードはどれ？',
-    promptBody: maskSelfReferences(targetText, target),
+    promptBody: targetText,
     hintLines: buildHintLines(target, true),
     targetCard: target,
     masks: ['cost', 'ap-dp', 'name', 'text'],
@@ -265,7 +265,6 @@ function buildCardToEffectQuestion(
   index: number,
 ): QuizQuestion {
   const targetText = normalizeCardText(target.text);
-  const maskedTargetText = maskSelfReferences(targetText, target);
 
   const distractors = selectCloseDistractors(
     target,
@@ -276,14 +275,14 @@ function buildCardToEffectQuestion(
       const txt = normalizeCardText(c.text);
       return txt !== '' && txt !== targetText;
     },
-    (c) => maskSelfReferences(normalizeCardText(c.text), c),
-    [maskedTargetText],
+    (c) => normalizeCardText(c.text),
+    [targetText],
   );
 
   const allCards = shuffle([target, ...distractors], rng);
   const choices: QuizChoice[] = allCards.map((c) => ({
     id: c.cardNumber,
-    label: maskSelfReferences(normalizeCardText(c.text), c),
+    label: normalizeCardText(c.text),
     isCorrect: c.cardNumber === target.cardNumber,
   }));
 
