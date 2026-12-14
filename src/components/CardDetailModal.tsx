@@ -12,18 +12,11 @@ export function CardDetailModal({ card, onClose }: CardDetailModalProps) {
   return (
     <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
       <div className="modal-dialog" onClick={(e) => e.stopPropagation()}>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginBottom: 16,
-          }}
-        >
+        <div className="modal-header">
           <h2 className="section-title" style={{ margin: 0 }}>
             {card.cardName} ({card.cardNumber})
           </h2>
-          <button type="button" className="btn-secondary" onClick={onClose}>
+          <button type="button" className="btn-secondary modal-close-btn" onClick={onClose}>
             閉じる
           </button>
         </div>

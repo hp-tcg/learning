@@ -295,7 +295,7 @@ export function QuizScreen({
                   className="btn-primary"
                   onClick={handleConfirmSlider}
                 >
-                  この数値で回答する (Enter)
+                  この数値で回答する<span className="kbd-hint"> (Enter)</span>
                 </button>
               )}
             </div>
@@ -376,7 +376,8 @@ export function QuizScreen({
               <div>{question.explanation}</div>
               <div className="feedback-actions">
                 <button type="button" className="btn-primary" onClick={onNext}>
-                  {isLast ? '結果を見る (Enter)' : '次の問題へ (Enter)'}
+                  {isLast ? '結果を見る' : '次の問題へ'}
+                  <span className="kbd-hint"> (Enter)</span>
                 </button>
                 <button
                   type="button"

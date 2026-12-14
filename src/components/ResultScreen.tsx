@@ -72,7 +72,7 @@ export function ResultScreen({
         ))}
       </div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
+      <div className="result-actions">
         {wrongCount > 0 && (
           <button type="button" className="btn-primary" onClick={onRetryMistakes}>
             間違えた{wrongCount}問だけ復習する
